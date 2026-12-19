@@ -1,0 +1,3081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#080b12" />
+<meta name="description" content="Muhammed's Dream World — a home for dreamers, inventors and creators turning ambitious ideas into reality." />
+<title>Muhammed's Dream World — Imagine. Invent. Build.</title>
+<style>
+:root {
+  --bg: #080b12;
+  --panel: rgba(16, 22, 34, 0.72);
+  --panel-solid: #101622;
+  --panel2: #141d2b;
+  --line: rgba(181, 204, 232, 0.13);
+  --line-strong: rgba(98, 229, 242, 0.32);
+  --text: #f3f7ff;
+  --muted: #9aa8bb;
+  --cyan: #62e5f2;
+  --blue: #6b8cff;
+  --lime: #c7f36b;
+  --pink: #ff6b9d;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --max: 1180px;
+  --nav-h: 76px;
+}
+
+/* Light Mode — Crisp Daylight Palette */
+html[data-theme="light"] {
+  --bg: #f4f7fb;
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-solid: #ffffff;
+  --panel2: #eef3f9;
+  --line: rgba(15, 23, 42, 0.11);
+  --line-strong: rgba(8, 145, 178, 0.38);
+  --text: #0f172a;
+  --muted: #475569;
+  --cyan: #0891b2;
+  --blue: #4f46e5;
+  --lime: #65a30d;
+  --pink: #db2777;
+}
+
+html[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+html[data-theme="light"] .site-header {
+  background: rgba(244, 247, 251, 0.78);
+}
+html[data-theme="light"] .site-header.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="light"] .nav-links { color: #334155; }
+html[data-theme="light"] .nav-links a:hover { background: rgba(15, 23, 42, 0.05); }
+html[data-theme="light"] .orbit-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(226, 236, 248, 0.88));
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+html[data-theme="light"] .orbit-node {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+html[data-theme="light"] .orbit-node.active {
+  background: #ffffff;
+  border-color: var(--cyan);
+}
+html[data-theme="light"] .pillar,
+html[data-theme="light"] .project,
+html[data-theme="light"] .process-card,
+html[data-theme="light"] .lab-intro,
+html[data-theme="light"] .lab-form,
+html[data-theme="light"] .contact-box {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.05);
+}
+html[data-theme="light"] .process-detail {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(236, 246, 252, 0.96));
+}
+html[data-theme="light"] .field input,
+html[data-theme="light"] .field textarea,
+html[data-theme="light"] .field select {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+html[data-theme="light"] .output,
+html[data-theme="light"] .bp-block,
+html[data-theme="light"] .modal-box,
+html[data-theme="light"] .saved-item {
+  background: #f8fafc;
+  color: #1e293b;
+}
+html[data-theme="light"] .bp-block p,
+html[data-theme="light"] .bp-list,
+html[data-theme="light"] .modal p,
+html[data-theme="light"] .contact-line,
+html[data-theme="light"] .orbit-preview-text span { color: #334155; }
+html[data-theme="light"] .ticker { background: rgba(255, 255, 255, 0.72); color: #334155; }
+html[data-theme="light"] .manifesto {
+  background: linear-gradient(100deg, #e9f3f8, #eef2ff);
+}
+html[data-theme="light"] .footer { background: rgba(255, 255, 255, 0.9); color: #475569; }
+html[data-theme="light"] .footer strong { color: #0f172a; }
+html[data-theme="light"] .modal {
+  background: linear-gradient(155deg, #ffffff, #f1f5f9);
+}
+html[data-theme="light"] .status-pill {
+  background: rgba(101, 163, 13, 0.1);
+  border-color: rgba(101, 163, 13, 0.3);
+  color: #3f6212;
+}
+html[data-theme="light"] .btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0891b2, #4f46e5);
+  border-color: transparent;
+}
+html[data-theme="light"] .preset-chip {
+  background: rgba(8, 145, 178, 0.08);
+  color: #0e7490;
+}
+html[data-theme="light"] .deliv-tag {
+  background: rgba(8, 145, 178, 0.09);
+  color: #0f172a;
+}
+html[data-theme="light"] .ambient-bg::before { opacity: 0.16; }
+html[data-theme="light"] .ambient-bg::after { opacity: 0.14; }
+
+/* Smooth theme transition */
+body, .site-header, .orbit-card, .pillar, .project, .process-card, .lab-intro, .lab-form, .contact-box, .ticker, .manifesto, .footer, .modal, .field input, .field textarea, .field select {
+  transition: background-color 0.4s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Theme Toggle Pill (Moon / Sun) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+html[data-theme="light"] .theme-toggle {
+  background: rgba(15, 23, 42, 0.05);
+}
+.theme-toggle:hover {
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+.theme-icon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  color: #fff;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.theme-toggle:hover .theme-icon-wrap {
+  transform: rotate(22deg) scale(1.08);
+}
+.theme-toggle svg { width: 14px; height: 14px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+/* Theme Transition Ripple */
+.theme-ripple {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 200;
+  transform: translate(-50%, -50%) scale(0);
+  animation: themeRippleExpand 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes themeRippleExpand {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.55; }
+  100% { transform: translate(-50%, -50%) scale(160); opacity: 0; }
+}
+
+/* Custom Magnetic Cursor Glow */
+.cursor-glow {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(98, 229, 242, 0.14), transparent 65%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+html[data-theme="light"] .cursor-glow {
+  background: radial-gradient(circle, rgba(8, 145, 178, 0.11), transparent 65%);
+}
+
+/* Typewriter Cursor */
+.tw-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  background: var(--cyan);
+  margin-left: 3px;
+  vertical-align: -0.1em;
+  animation: blinkCursor 0.85s steps(1) infinite;
+}
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* 3D Tilt Perspective */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Sparkle Burst Particles */
+.sparkle-particle {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 210;
+  animation: sparkleFly 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes sparkleFly {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; }
+}
+
+/* Orbit hover pause */
+.orbit-stage:hover .orbit-ring {
+  animation-play-state: paused;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* Accessible Focus */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Ambient Background Canvas & Glows */
+#constellation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambient-bg::before,
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.22;
+}
+.ambient-bg::before {
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, var(--cyan), transparent 70%);
+  top: -220px;
+  right: -180px;
+}
+.ambient-bg::after {
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, var(--blue), transparent 70%);
+  bottom: -240px;
+  left: -180px;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--blue), var(--lime));
+  z-index: 120;
+  box-shadow: 0 0 12px rgba(98, 229, 242, 0.7);
+  transition: width 0.08s linear;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 44px));
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  display: inline-block;
+}
+
+.muted { color: var(--muted); }
+.section { padding: 108px 0; position: relative; z-index: 2; }
+.section-head { max-width: 720px; margin-bottom: 44px; }
+.section-head h2 {
+  font-size: clamp(2.05rem, 5vw, 3.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  margin: 14px 0;
+}
+.section-head p { color: var(--muted); font-size: 1.04rem; max-width: 630px; margin: 0; }
+
+/* Sticky Glassmorphic Navbar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: rgba(8, 11, 18, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.site-header.scrolled {
+  background: rgba(8, 11, 18, 0.9);
+  border-bottom-color: rgba(181, 204, 232, 0.18);
+}
+.nav {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #071016;
+  font-weight: 950;
+  font-size: 0.92rem;
+  background: linear-gradient(135deg, var(--cyan), var(--lime));
+  box-shadow: 0 0 26px rgba(98, 229, 242, 0.32);
+  transition: transform 0.25s ease;
+}
+.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); }
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  color: #c0ccdc;
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+.nav-links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: color 0.2s, background 0.2s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.nav-links a.active {
+  color: var(--cyan);
+  background: rgba(98, 229, 242, 0.1);
+}
+
+.nav-cta, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 750;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.nav-cta { padding: 10px 18px; font-size: 0.84rem; }
+.nav-cta:hover, .btn-secondary:hover {
+  border-color: var(--cyan);
+  background: rgba(98, 229, 242, 0.08);
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--cyan), #7ef0fa);
+  color: #071016;
+  border-color: var(--cyan);
+  box-shadow: 0 10px 34px rgba(98, 229, 242, 0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(98, 229, 242, 0.42);
+  background: linear-gradient(135deg, #8ef4fd, var(--lime));
+  border-color: #a6f7d2;
+}
+.btn-sm { padding: 9px 15px; font-size: 0.82rem; }
+.btn-danger:hover { border-color: var(--pink); color: var(--pink); background: rgba(255, 107, 157, 0.08); }
+
+.menu-btn {
+  display: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+/* Spotlight Hover Effect for Cards */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(98, 229, 242, 0.13),
+    transparent 42%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight:hover::before { opacity: 1; }
+.spotlight > * { position: relative; z-index: 2; }
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 78px 0 88px;
+  z-index: 2;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 54px;
+  align-items: center;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(199, 243, 107, 0.08);
+  border: 1px solid rgba(199, 243, 107, 0.28);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e2f7c1;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--lime);
+  border-radius: 50%;
+  box-shadow: 0 0 14px var(--lime);
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+
+.hero h1 {
+  font-size: clamp(3.15rem, 6.8vw, 6.1rem);
+  letter-spacing: -0.07em;
+  line-height: 0.97;
+  margin: 0 0 22px;
+  max-width: 760px;
+}
+.gradient-text {
+  background: linear-gradient(110deg, var(--cyan), #a4b5ff 45%, var(--lime), var(--cyan));
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGrad 7s ease-in-out infinite;
+}
+@keyframes shimmerGrad {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+.hero-copy {
+  font-size: 1.1rem;
+  color: #aab8ca;
+  max-width: 570px;
+  margin: 0;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 38px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  max-width: 560px;
+}
+.stat-item strong {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.stat-item span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Interactive Orbit Card */
+.orbit-card {
+  min-height: 500px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(22, 34, 53, 0.88), rgba(11, 16, 28, 0.92) 70%);
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.orbit-stage {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+}
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.ring-outer {
+  width: 370px;
+  height: 370px;
+  border: 1px dashed rgba(98, 229, 242, 0.25);
+  animation: spinSlow 36s linear infinite;
+}
+.ring-mid {
+  width: 265px;
+  height: 265px;
+  border: 1px solid rgba(199, 243, 107, 0.28);
+  animation: spinSlowReverse 26s linear infinite;
+}
+.ring-mid::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 14px var(--lime);
+}
+.ring-outer::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+}
+@keyframes spinSlow { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes spinSlowReverse { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(circle at 32% 24%, #d8fcff, #5acde3 34%, #375b93 74%, #152036);
+  color: #07111b;
+  font-size: 0.96rem;
+  line-height: 1.15;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  box-shadow: 0 0 75px rgba(98, 229, 242, 0.42), 0 0 0 16px rgba(98, 229, 242, 0.06);
+  animation: coreFloat 5s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes coreFloat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -53%) scale(1.04); }
+}
+
+.orbit-node {
+  position: absolute;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(10, 17, 29, 0.86);
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: #dce9f7;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  z-index: 3;
+}
+.orbit-node b {
+  display: block;
+  color: var(--cyan);
+  font-size: 0.67rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+.orbit-node:hover,
+.orbit-node.active {
+  border-color: var(--cyan);
+  background: rgba(18, 34, 54, 0.95);
+  box-shadow: 0 8px 28px rgba(98, 229, 242, 0.22);
+  transform: translateY(-3px) scale(1.03);
+}
+.orbit-node.active b { color: var(--lime); }
+
+.label-one { top: 10%; left: 4%; }
+.label-two { top: 14%; right: 4%; }
+.label-three { bottom: 12%; left: 4%; }
+.label-four { bottom: 8%; right: 4%; }
+
+.orbit-preview {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.83rem;
+}
+.orbit-preview-text strong {
+  display: block;
+  color: var(--cyan);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.orbit-preview-text span { color: #d5e1ef; }
+.orbit-code {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Marquee Ticker */
+.ticker {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  color: #aab8c9;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  background: rgba(10, 14, 24, 0.55);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 44px;
+  animation: marquee 28s linear infinite;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track span { white-space: nowrap; }
+.ticker-track span::before {
+  content: "✳";
+  color: var(--cyan);
+  margin-right: 12px;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.pillar, .project, .process-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(19, 28, 42, 0.88), rgba(11, 16, 25, 0.92));
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.pillar:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.pillar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: rgba(98, 229, 242, 0.12);
+  border: 1px solid rgba(98, 229, 242, 0.22);
+  color: var(--cyan);
+  font-size: 1.3rem;
+  margin-bottom: 22px;
+}
+.pillar h3, .project h3 { font-size: 1.24rem; margin: 0 0 9px; letter-spacing: -0.025em; }
+.pillar p, .project p { color: var(--muted); font-size: 0.94rem; margin: 0; }
+
+/* Filter Pills & Work Grid */
+.work-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(16, 22, 34, 0.7);
+  color: #b7c6d9;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pill:hover { border-color: var(--cyan); color: var(--text); }
+.pill.active {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #071016;
+  box-shadow: 0 0 22px rgba(98, 229, 242, 0.28);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.project {
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  color: inherit;
+}
+.project:hover {
+  transform: translateY(-5px);
+  border-color: var(--line-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.project.hidden { display: none; }
+
+.project-art {
+  height: 225px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #1d4359, #101929 62%, #0a0f18);
+  border-bottom: 1px solid var(--line);
+}
+.project-art.alt { background: radial-gradient(circle at 70% 35%, #463570, #15172b 60%, #0a0f18); }
+.project-art.green { background: radial-gradient(circle at 40% 50%, #2d5139, #12231c 62%, #0a0f18); }
+.project-art.orange { background: radial-gradient(circle at 60% 50%, #633b25, #241818 62%, #0a0f18); }
+
+.art-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+}
+.art-svg {
+  width: 150px;
+  height: 150px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 28px rgba(98, 229, 242, 0.32));
+}
+.project:hover .art-svg { transform: scale(1.09) rotate(4deg); }
+
+.project-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+.tag {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.project-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #b9c8da;
+  font-size: 0.83rem;
+}
+.project-foot span:last-child {
+  color: var(--cyan);
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+.project:hover .project-foot span:last-child { transform: translateX(4px); }
+
+/* Idea Lab */
+.lab {
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: 24px;
+  align-items: start;
+}
+.lab-intro {
+  padding: 32px;
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, rgba(22, 36, 56, 0.9), rgba(13, 19, 31, 0.94));
+  border: 1px solid var(--line);
+}
+.lab-intro h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 14px 0;
+}
+.lab-intro p { color: var(--muted); font-size: 0.96rem; }
+
+.preset-box { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.preset-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 10px;
+  display: block;
+}
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset-chip {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(98, 229, 242, 0.28);
+  background: rgba(98, 229, 242, 0.08);
+  color: #dff9fc;
+  font-size: 0.79rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.preset-chip:hover {
+  background: rgba(98, 229, 242, 0.2);
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+/* Saved Ideas Drawer */
+.saved-drawer {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.saved-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.saved-count {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.saved-list { display: grid; gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 4px; }
+.saved-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(8, 12, 22, 0.75);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+.saved-item-main { min-width: 0; flex: 1; cursor: pointer; }
+.saved-item-main strong {
+  display: block;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.saved-item-main span { font-size: 0.72rem; color: var(--muted); }
+.saved-del {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.saved-del:hover { color: var(--pink); background: rgba(255, 107, 157, 0.1); }
+.saved-empty { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+/* Idea Lab Form */
+.lab-form {
+  padding: 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(14, 20, 31, 0.9);
+  backdrop-filter: blur(12px);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field { display: block; margin-bottom: 17px; }
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  color: #c6d2e1;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  border: 1px solid #263447;
+  background: #090f18;
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { min-height: 104px; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(98, 229, 242, 0.14);
+}
+.field-error {
+  font-size: 0.76rem;
+  color: var(--pink);
+  margin-top: 5px;
+  display: none;
+}
+.field.invalid .field-error { display: block; }
+.field.invalid input, .field.invalid textarea { border-color: var(--pink); }
+
+/* Blueprint Output */
+.output {
+  display: none;
+  margin-top: 22px;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(16, 30, 44, 0.96), rgba(10, 16, 28, 0.98));
+  border: 1px solid rgba(98, 229, 242, 0.36);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.35);
+}
+.output.show { display: block; animation: fadeLift 0.38s ease; }
+@keyframes fadeLift {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.bp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.bp-header h3 { margin: 4px 0 0; font-size: 1.25rem; color: var(--text); }
+.bp-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(199, 243, 107, 0.14);
+  border: 1px solid rgba(199, 243, 107, 0.35);
+  color: var(--lime);
+}
+.bp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.bp-block {
+  background: rgba(7, 11, 18, 0.65);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.bp-block.full { grid-column: 1 / -1; }
+.bp-block h4 {
+  margin: 0 0 6px;
+  font-size: 0.71rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.bp-block p { margin: 0; color: #cbd7e5; font-size: 0.88rem; }
+.bp-list { margin: 0; padding-left: 18px; color: #cbd7e5; font-size: 0.88rem; }
+.bp-list li { margin-bottom: 4px; }
+.bp-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+
+/* Interactive Process */
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.process-card {
+  padding: 22px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  width: 100%;
+  background: linear-gradient(155deg, rgba(19, 28, 42, 0.82), rgba(11, 16, 25, 0.92));
+}
+.process-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+.process-card.active {
+  border-color: var(--cyan);
+  background: linear-gradient(155deg, rgba(22, 42, 62, 0.95), rgba(12, 20, 34, 0.96));
+  box-shadow: 0 12px 36px rgba(98, 229, 242, 0.16);
+}
+.step { color: var(--cyan); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.16em; }
+.process-card.active .step { color: var(--lime); }
+.process-card h3 { margin: 12px 0 7px; font-size: 1.06rem; }
+.process-card p { color: var(--muted); font-size: 0.87rem; margin: 0; }
+
+.process-detail {
+  margin-top: 18px;
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(135deg, rgba(16, 28, 44, 0.92), rgba(10, 15, 26, 0.95));
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+}
+.process-detail h4 { margin: 4px 0 8px; font-size: 1.35rem; letter-spacing: -0.03em; }
+.process-detail p { margin: 0; color: #b9c7da; font-size: 0.95rem; }
+.deliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.deliv-tag {
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: rgba(98, 229, 242, 0.08);
+  border: 1px solid rgba(98, 229, 242, 0.24);
+  font-size: 0.8rem;
+  color: #e0f6fa;
+  font-weight: 600;
+}
+
+/* Manifesto */
+.manifesto {
+  padding: 90px 0;
+  background: linear-gradient(100deg, rgba(17, 29, 43, 0.85), rgba(14, 20, 32, 0.85));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.manifesto::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(98, 229, 242, 0.14), transparent 70%);
+  left: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.manifesto blockquote {
+  font-size: clamp(1.75rem, 4.3vw, 3.55rem);
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+  font-weight: 780;
+  max-width: 980px;
+  margin: 0;
+  position: relative;
+}
+.manifesto blockquote span { color: var(--cyan); text-shadow: 0 0 28px rgba(98, 229, 242, 0.35); }
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 32px;
+  align-items: start;
+}
+.contact-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 30px;
+  background: rgba(16, 23, 34, 0.88);
+  backdrop-filter: blur(12px);
+}
+.contact-box h3 { margin: 0 0 8px; font-size: 1.28rem; }
+.contact-box > p { color: var(--muted); font-size: 0.94rem; margin-top: 0; }
+.contact-line {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  color: #c4d0df;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contact-line b { color: var(--cyan); font-size: 0.8rem; letter-spacing: 0.08em; }
+.contact-direct { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.contact-direct .btn { flex: 1 1 190px; }
+.contact-direct .whatsapp-btn { background: #20c875; border-color: #20c875; color: #062416; }
+.contact-direct .whatsapp-btn:hover { background: #42e392; transform: translateY(-2px); }
+.contact-number { color: var(--muted); font-size: .86rem; margin-top: 10px !important; }
+.footer-credit { display: flex; flex-direction: column; gap: 3px; }
+.footer-credit small { color: var(--muted); font-size: .76rem; }
+.footer-credit a { color: var(--cyan); font-weight: 800; }
+.contact-confirm {
+  display: none;
+  text-align: center;
+  padding: 28px 16px;
+}
+.contact-confirm.show { display: block; animation: fadeLift 0.35s ease; }
+.confirm-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(199, 243, 107, 0.14);
+  border: 1px solid rgba(199, 243, 107, 0.4);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+
+/* Footer */
+.footer {
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  color: #8291a5;
+  font-size: 0.82rem;
+  position: relative;
+  z-index: 2;
+  background: rgba(8, 11, 18, 0.85);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer strong { color: #dce7f5; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a:hover { color: var(--cyan); }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 14, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  place-items: center;
+  padding: 20px;
+  z-index: 110;
+}
+.modal-backdrop.open { display: grid; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  width: min(640px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(155deg, #152033, #0c121e);
+  border: 1px solid var(--line-strong);
+  border-radius: 26px;
+  padding: 30px;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.7);
+  position: relative;
+  animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { border-color: var(--cyan); color: var(--cyan); }
+.modal h3 { font-size: 1.75rem; letter-spacing: -0.04em; margin: 8px 0 12px; padding-right: 40px; }
+.modal p { color: #bdcbe0; font-size: 0.96rem; margin: 0 0 18px; }
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.modal-box {
+  background: rgba(7, 11, 18, 0.65);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px;
+}
+.modal-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.modal-box ul { margin: 0; padding-left: 17px; color: #ccd8e6; font-size: 0.86rem; }
+.modal-box li { margin-bottom: 4px; }
+.modal-box p { margin: 0; font-size: 0.86rem; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, #d8fbff, #e6fcc2);
+  color: #071016;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 150;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+
+/* Practical FAQ */
+.faq-list { display: grid; gap: 12px; max-width: 900px; margin: 34px auto 0; }
+.faq-item { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+.faq-item summary { cursor: pointer; list-style: none; padding: 20px 22px; color: var(--text); font-weight: 750; display: flex; justify-content: space-between; gap: 18px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; color: var(--cyan); font-size: 1.25rem; line-height: 1; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-answer { padding: 0 22px 20px; color: var(--muted); line-height: 1.75; max-width: 780px; }
+.contact-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin: 18px 0; }
+.contact-note { font-size:.82rem; color:var(--muted); line-height:1.6; }
+
+/* Responsive */
+@media (max-width: 920px) {
+  .hero-grid, .lab, .contact-grid, .process-detail { grid-template-columns: 1fr; }
+  .hero { padding-top: 56px; }
+  .orbit-card { min-height: 450px; }
+  .pillars { grid-template-columns: 1fr; }
+  .process { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .wrap { width: min(100% - 30px, var(--max)); }
+  .nav { height: 68px; }
+  .menu-btn { display: block; }
+  .nav-cta { display: none; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    padding: 16px 20px 22px;
+    background: rgba(10, 15, 26, 0.98);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 6px;
+    z-index: 95;
+  }
+  .nav-links.open { display: flex; }
+  .hero h1 { font-size: clamp(2.85rem, 13.5vw, 4.4rem); }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .orbit-stage { min-height: 330px; }
+  .ring-outer { width: 280px; height: 280px; }
+  .ring-mid { width: 200px; height: 200px; }
+  .core { width: 112px; height: 112px; font-size: 0.82rem; }
+  .orbit-node { font-size: 0.69rem; padding: 8px 10px; }
+  .label-one { top: 6%; left: 0; }
+  .label-two { top: 10%; right: 0; }
+  .label-three { bottom: 8%; left: 0; }
+  .label-four { bottom: 4%; right: 0; }
+  .section { padding: 76px 0; }
+  .projects, .bp-grid, .form-row, .modal-grid { grid-template-columns: 1fr; }
+  .process { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* Account system */
+.account-trigger { white-space: nowrap; }
+.account-backdrop { position: fixed; inset: 0; z-index: 150; display: none; place-items: center; padding: 18px; background: rgba(3,7,15,.82); backdrop-filter: blur(12px); }
+.account-backdrop.open { display: grid; animation: fadeIn .18s ease; }
+.account-panel { width: min(480px,100%); max-height: min(88vh,760px); overflow: auto; position: relative; padding: 30px; border-radius: 26px; border: 1px solid var(--line-strong); background: linear-gradient(155deg,#152033,#0c121e); color: #eef5ff; box-shadow: 0 35px 100px rgba(0,0,0,.55); }
+html[data-theme="light"] .account-panel { background: linear-gradient(155deg,#fff,#f1f5f9); color: #0f172a; }
+.account-panel h2 { margin: 8px 38px 8px 0; font-size: clamp(1.55rem,4vw,2rem); letter-spacing: -.04em; }
+.account-panel p { color: var(--muted); line-height: 1.6; }
+.account-close { position:absolute; top:15px; right:15px; width:38px; height:38px; border-radius:12px; border:1px solid var(--line); background:transparent; color:inherit; cursor:pointer; font-size:1.1rem; }
+.account-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:20px 0; padding:5px; border:1px solid var(--line); border-radius:14px; }
+.account-tabs button { border:0; border-radius:10px; padding:10px; color:inherit; background:transparent; cursor:pointer; font-weight:750; }
+.account-tabs button.active { color:#071016; background:linear-gradient(135deg,var(--cyan),#7ef0fa); }
+.account-field { display:grid; gap:7px; margin:14px 0; }
+.account-field label { font-size:.86rem; font-weight:700; }
+.account-field input { width:100%; padding:13px 14px; border:1px solid var(--line-strong); border-radius:12px; color:inherit; background:rgba(255,255,255,.045); outline:none; }
+.account-field input:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(98,229,242,.12); }
+.account-submit { width:100%; margin-top:8px; }
+.account-message { min-height:22px; margin:12px 0 0; font-size:.88rem; }
+.account-message.error { color:#ff8ca8; }
+.account-message.success { color:#7ee5b0; }
+.account-switch { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; font-size:.88rem; }
+.account-link { border:0; padding:0; color:var(--cyan); background:none; cursor:pointer; font:inherit; text-decoration:underline; }
+.account-user-card { margin:18px 0; padding:16px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.035); overflow-wrap:anywhere; }
+.account-user-card strong { display:block; margin-bottom:5px; }
+.account-note { font-size:.78rem; opacity:.78; margin-top:16px; }
+@media(max-width:680px) { .account-panel { padding:24px 20px; } }
+
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="ambient-bg" aria-hidden="true"></div>
+<canvas id="constellation" aria-hidden="true"></canvas>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark">MW</span>
+        <span>Muhammed's Dream World</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#vision">Our vision</a>
+        <a href="#work">Playground</a>
+        <a href="#lab">Idea lab</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode" title="Toggle theme">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button class="nav-cta account-trigger" id="accountOpen" type="button">Sign in</button>
+        <a class="nav-cta magnetic" href="#contact">Let's build something ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status-pill"><span class="dot"></span> Home for <span id="typewriterText">bold ideas</span><span class="tw-cursor" aria-hidden="true"></span></div>
+        <h1>Big ideas deserve <span class="gradient-text">a real world.</span></h1>
+        <p class="hero-copy">We are a creative innovation studio for dreamers, inventors and builders. We explore possibilities, design solutions and turn promising ideas into things people can experience.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary magnetic sparkle-btn" href="#lab">Bring an idea to life <span>↗</span></a>
+          <a class="btn btn-secondary magnetic" href="#work">Explore our world ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong><span class="counter" data-target="4">0</span> Disciplines</strong><span>Design, code, learn &amp; invent</span></div>
+          <div class="stat-item"><strong><span class="counter" data-target="100">0</span>% Private</strong><span>Client-side Idea Lab</span></div>
+          <div class="stat-item"><strong>0 → <span class="counter" data-target="1">0</span> Focus</strong><span>From sketch to working model</span></div>
+        </div>
+      </div>
+
+      <div class="orbit-card spotlight tilt-card" aria-label="Interactive orbital showcase of studio phases">
+        <div class="orbit-stage">
+          <div class="orbit-ring ring-outer" aria-hidden="true"></div>
+          <div class="orbit-ring ring-mid" aria-hidden="true"></div>
+          <div class="core">IDEAS<br />IN MOTION</div>
+          <button type="button" class="orbit-node label-one active" data-phase="0">
+            <b>01 / Imagine</b>See what's possible
+          </button>
+          <button type="button" class="orbit-node label-two" data-phase="1">
+            <b>02 / Invent</b>Explore new answers
+          </button>
+          <button type="button" class="orbit-node label-three" data-phase="2">
+            <b>03 / Create</b>Make it tangible
+          </button>
+          <button type="button" class="orbit-node label-four" data-phase="3">
+            <b>04 / Impact</b>Make it matter
+          </button>
+        </div>
+        <div class="orbit-preview" aria-live="polite">
+          <div class="orbit-preview-text">
+            <strong id="orbitTitle">01 / Imagine</strong>
+            <span id="orbitDesc">Spot overlooked problems, ask sharper questions, and picture a better future before worrying about constraints.</span>
+          </div>
+          <span class="orbit-code">MW / 001</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Think beyond limits</span>
+      <span>Build with purpose</span>
+      <span>Make ideas tangible</span>
+      <span>Share what you learn</span>
+      <span>Prototype early</span>
+      <span>Imagine · Invent · Build · Inspire</span>
+      <span>Think beyond limits</span>
+      <span>Build with purpose</span>
+      <span>Make ideas tangible</span>
+      <span>Share what you learn</span>
+      <span>Prototype early</span>
+      <span>Imagine · Invent · Build · Inspire</span>
+    </div>
+  </div>
+
+  <!-- VISION / PILLARS -->
+  <section class="section" id="vision">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">The belief behind the dream</div>
+        <h2>Talent is everywhere.<br /><span class="gradient-text">Opportunity should be too.</span></h2>
+        <p>Muhammed's Dream World exists for people who look at a problem and imagine a better way. You don't need to have everything figured out. You need curiosity, courage and a place to start.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar spotlight reveal reveal-delay-1">
+          <div class="pillar-icon">✦</div>
+          <h3>For the dreamers</h3>
+          <p>We welcome the questions, sketches and unusual ideas that could become tomorrow's breakthroughs.</p>
+        </article>
+        <article class="pillar spotlight reveal reveal-delay-2">
+          <div class="pillar-icon">⌘</div>
+          <h3>For the builders</h3>
+          <p>We turn concepts into prototypes, digital experiences and practical experiments that can be tested and improved.</p>
+        </article>
+        <article class="pillar spotlight reveal reveal-delay-3">
+          <div class="pillar-icon">◎</div>
+          <h3>For the problem-solvers</h3>
+          <p>We believe innovation matters most when it helps people, opens doors or makes something difficult easier.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / CREATIVE PLAYGROUND -->
+  <section class="section" id="work" style="padding-top: 24px">
+    <div class="wrap">
+      <div class="work-toolbar reveal">
+        <div class="section-head" style="margin-bottom: 0">
+          <div class="eyebrow">The creative playground</div>
+          <h2>Different challenges.<br /><span class="gradient-text">One maker mindset.</span></h2>
+          <p>Explore the concept directions this studio is built for. Click any card to inspect typical deliverables and launch it straight into the Idea Lab.</p>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="Filter capabilities">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="digital">Digital</button>
+          <button type="button" class="pill" data-filter="software">Software</button>
+          <button type="button" class="pill" data-filter="learning">Learning</button>
+          <button type="button" class="pill" data-filter="prototypes">Prototypes</button>
+        </div>
+      </div>
+
+      <div class="projects" id="projectsGrid">
+        <!-- Card 1 -->
+        <button type="button" class="project spotlight reveal" data-category="digital" data-id="digital">
+          <div class="project-art">
+            <div class="art-grid-lines"></div>
+            <svg class="art-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <rect x="28" y="34" width="104" height="72" rx="14" stroke="#62e5f2" stroke-width="2" fill="rgba(98,229,242,0.08)"/>
+              <circle cx="44" cy="49" r="3" fill="#c7f36b"/>
+              <circle cx="55" cy="49" r="3" fill="#62e5f2"/>
+              <rect x="42" y="64" width="46" height="8" rx="4" fill="#62e5f2" fill-opacity="0.7"/>
+              <rect x="42" y="79" width="76" height="6" rx="3" fill="#a4b5ff" fill-opacity="0.45"/>
+              <rect x="42" y="91" width="54" height="6" rx="3" fill="#c7f36b" fill-opacity="0.5"/>
+              <path d="M58 122H102" stroke="#62e5f2" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="tag">Digital experiences</div>
+            <h3>Websites with a point of view</h3>
+            <p>Distinctive, responsive websites that help a brand explain its value and give visitors something useful to do.</p>
+            <div class="project-foot"><span>Design / Development</span><span>Inspect capability ↗</span></div>
+          </div>
+        </button>
+
+        <!-- Card 2 -->
+        <button type="button" class="project spotlight reveal reveal-delay-1" data-category="software" data-id="software">
+          <div class="project-art alt">
+            <div class="art-grid-lines"></div>
+            <svg class="art-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <circle cx="80" cy="80" r="50" stroke="#a4b5ff" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <rect x="44" y="44" width="32" height="32" rx="10" stroke="#62e5f2" stroke-width="2" fill="rgba(98,229,242,0.1)"/>
+              <rect x="84" y="44" width="32" height="32" rx="10" stroke="#a4b5ff" stroke-width="2" fill="rgba(164,181,255,0.1)"/>
+              <rect x="44" y="84" width="32" height="32" rx="10" stroke="#c7f36b" stroke-width="2" fill="rgba(199,243,107,0.1)"/>
+              <rect x="84" y="84" width="32" height="32" rx="10" stroke="#62e5f2" stroke-width="2" fill="rgba(98,229,242,0.1)"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="tag">Useful software</div>
+            <h3>Tools that make work simpler</h3>
+            <p>Dashboards, small applications and workflow tools designed around real tasks and real people.</p>
+            <div class="project-foot"><span>Product / Interfaces</span><span>Inspect capability ↗</span></div>
+          </div>
+        </button>
+
+        <!-- Card 3 -->
+        <button type="button" class="project spotlight reveal" data-category="learning" data-id="learning">
+          <div class="project-art green">
+            <div class="art-grid-lines"></div>
+            <svg class="art-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <polygon points="80,26 128,54 128,106 80,134 32,106 32,54" stroke="#c7f36b" stroke-width="2" fill="rgba(199,243,107,0.08)"/>
+              <polygon points="80,48 108,64 108,96 80,112 52,96 52,64" stroke="#62e5f2" stroke-width="2" fill="rgba(98,229,242,0.1)"/>
+              <circle cx="80" cy="80" r="10" fill="#c7f36b"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="tag">Learning &amp; human potential</div>
+            <h3>Technology that helps people grow</h3>
+            <p>Experiments in adaptive learning, audiovisual explanations and experiences that meet learners where they are.</p>
+            <div class="project-foot"><span>Education / Innovation</span><span>Inspect capability ↗</span></div>
+          </div>
+        </button>
+
+        <!-- Card 4 -->
+        <button type="button" class="project spotlight reveal reveal-delay-1" data-category="prototypes" data-id="prototypes">
+          <div class="project-art orange">
+            <div class="art-grid-lines"></div>
+            <svg class="art-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <circle cx="80" cy="80" r="46" stroke="#ff9f6b" stroke-width="2" fill="rgba(255,159,107,0.08)"/>
+              <circle cx="80" cy="80" r="24" stroke="#62e5f2" stroke-width="2" stroke-dasharray="4 4"/>
+              <path d="M80 22V42M80 118V138M22 80H42M118 80H138" stroke="#c7f36b" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="80" cy="80" r="7" fill="#ff9f6b"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="tag">Ideas &amp; prototypes</div>
+            <h3>From sketch to first working model</h3>
+            <p>Early-stage invention exploration: define the problem, map the idea, test assumptions and build a proof of concept.</p>
+            <div class="project-foot"><span>Research / Prototyping</span><span>Inspect capability ↗</span></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE IDEA LAB -->
+  <section class="section" id="lab">
+    <div class="wrap lab">
+      <div class="lab-intro spotlight reveal">
+        <div class="eyebrow">The idea lab / interactive blueprint</div>
+        <h2>Your idea has a <span class="gradient-text">starting point.</span></h2>
+        <p>Describe what you're imagining. The lab instantly builds a structured first-week Blueprint you can copy, download, or save privately in your browser.</p>
+
+        <div class="preset-box">
+          <span class="preset-label">Try a quick-fill preset</span>
+          <div class="presets">
+            <button type="button" class="preset-chip" data-preset="study">AI Study Companion</button>
+            <button type="button" class="preset-chip" data-preset="creator">Local Creator Hub</button>
+            <button type="button" class="preset-chip" data-preset="utility">Smart Utility App</button>
+          </div>
+        </div>
+
+        <div class="saved-drawer">
+          <div class="saved-head">
+            <span class="preset-label" style="margin:0">Saved ideas</span>
+            <span class="saved-count" id="savedCount">0 saved</span>
+          </div>
+          <div class="saved-list" id="savedList">
+            <p class="saved-empty">Blueprints you save locally will appear here.</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="lab-form spotlight reveal reveal-delay-1" id="ideaForm" novalidate>
+        <div class="field" id="fName">
+          <label for="ideaName">Give your idea a name *</label>
+          <input id="ideaName" name="ideaName" placeholder="e.g. Potential Learning Companion" required maxlength="70" />
+          <div class="field-error">Please give your idea a short name.</div>
+        </div>
+        <div class="field" id="fProblem">
+          <label for="problem">What problem would it solve? *</label>
+          <textarea id="problem" name="problem" placeholder="Describe the challenge or need you want to address..." required maxlength="500"></textarea>
+          <div class="field-error">Please describe the problem you want to solve.</div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="format">What might you build?</label>
+            <select id="format" name="format">
+              <option value="I'm still exploring">I'm still exploring</option>
+              <option value="A website or digital experience">A website or digital experience</option>
+              <option value="An app or software tool">An app or software tool</option>
+              <option value="A physical invention or device">A physical invention or device</option>
+              <option value="A learning or education solution">A learning or education solution</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ambition">Ambition level</label>
+            <select id="ambition" name="ambition">
+              <option value="Weekend Prototype">Weekend Prototype</option>
+              <option value="MVP">Focused MVP</option>
+              <option value="Full Vision">Full Vision Roadmap</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="audience">Target audience (optional)</label>
+          <input id="audience" name="audience" placeholder="e.g. University students, small business owners, indie designers..." maxlength="90" />
+        </div>
+
+        <button class="btn btn-primary" type="submit">Generate Blueprint ↗</button>
+
+        <div class="output" id="ideaOutput" aria-live="polite">
+          <div class="bp-header">
+            <div>
+              <div class="eyebrow" style="font-size:0.65rem">Generated Blueprint</div>
+              <h3 id="bpTitle">Your Idea</h3>
+            </div>
+            <span class="bp-badge" id="bpBadge">Weekend Prototype</span>
+          </div>
+          <div class="bp-grid">
+            <div class="bp-block full">
+              <h4>Executive Summary &amp; Problem</h4>
+              <p id="bpSummary"></p>
+            </div>
+            <div class="bp-block">
+              <h4>Target Audience</h4>
+              <p id="bpAudience"></p>
+            </div>
+            <div class="bp-block">
+              <h4>Suggested Stack / Approach</h4>
+              <p id="bpStack"></p>
+            </div>
+            <div class="bp-block full">
+              <h4>3-Step First-Week Roadmap</h4>
+              <ol class="bp-list" id="bpRoadmap"></ol>
+            </div>
+            <div class="bp-block full">
+              <h4>Biggest Assumption to Validate First</h4>
+              <p id="bpAssumption"></p>
+            </div>
+          </div>
+          <div class="bp-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copyBrief">Copy Blueprint</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="downloadBrief">Download .txt</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="saveBrief">Save Locally</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PROCESS -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">How we move from thought to reality</div>
+        <h2>Small steps. <span class="gradient-text">Real progress.</span></h2>
+        <p>Select any stage below to see how an idea evolves from a raw question into something tangible and ready for the world.</p>
+      </div>
+      <div class="process" role="tablist" aria-label="Studio process steps">
+        <button type="button" class="process-card spotlight active reveal" data-step="0" role="tab" aria-selected="true">
+          <div class="step">STEP 01</div>
+          <h3>Listen &amp; understand</h3>
+          <p>Get clear on the people, problem and outcome behind the idea.</p>
+        </button>
+        <button type="button" class="process-card spotlight reveal reveal-delay-1" data-step="1" role="tab" aria-selected="false">
+          <div class="step">STEP 02</div>
+          <h3>Explore &amp; design</h3>
+          <p>Research possibilities, challenge assumptions and plan a direction.</p>
+        </button>
+        <button type="button" class="process-card spotlight reveal reveal-delay-2" data-step="2" role="tab" aria-selected="false">
+          <div class="step">STEP 03</div>
+          <h3>Build &amp; test</h3>
+          <p>Create a first version, try it in the real world and learn from feedback.</p>
+        </button>
+        <button type="button" class="process-card spotlight reveal reveal-delay-3" data-step="3" role="tab" aria-selected="false">
+          <div class="step">STEP 04</div>
+          <h3>Improve &amp; deliver</h3>
+          <p>Refine what works and prepare the solution for its intended users.</p>
+        </button>
+      </div>
+      <div class="process-detail spotlight reveal" id="processDetail" aria-live="polite">
+        <div>
+          <div class="eyebrow" id="pdEyebrow">Stage 01 // Discovery</div>
+          <h4 id="pdTitle">Listen &amp; understand</h4>
+          <p id="pdDesc">Before writing a line of code or sketching a screen, we map the real problem, interview the people who feel it, and define what a genuine win looks like.</p>
+        </div>
+        <div>
+          <span class="preset-label" style="margin-bottom:10px">Key outputs &amp; deliverables</span>
+          <div class="deliverables" id="pdDeliverables">
+            <span class="deliv-tag">Problem Brief</span>
+            <span class="deliv-tag">Audience Notes</span>
+            <span class="deliv-tag">Success Metrics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="margin-bottom: 20px">A note to every creator</div>
+      <blockquote>Don't let the size of your dream convince you that you should <span>never begin.</span> Every invention was once an idea someone decided to take seriously.</blockquote>
+    </div>
+  </section>
+
+  <!-- FAQ / EXPECTATIONS -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Clear expectations</div>
+        <h2>Good ideas deserve <span class="gradient-text">good questions.</span></h2>
+        <p>A few practical answers before we start building together.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Do I need a fully developed idea?</summary><div class="faq-answer">No. You can arrive with a rough thought, a problem you want solved, a sketch, or a detailed brief. We can help clarify the goal and identify a sensible first step.</div></details>
+        <details class="faq-item"><summary>What kinds of projects can we explore?</summary><div class="faq-answer">Websites, digital products, software concepts, learning tools, interactive experiences and early-stage prototypes. The right scope depends on the problem, resources and skills required.</div></details>
+        <details class="faq-item"><summary>How do pricing and timelines work?</summary><div class="faq-answer">They depend on the scope and complexity. After understanding the problem, requirements and desired outcome, we can define a realistic scope, milestones, timeline and quote before work begins.</div></details>
+        <details class="faq-item"><summary>Are the Playground cards completed client projects?</summary><div class="faq-answer">They are capability concepts that show the kinds of outcomes we can explore. They are not presented as completed client commissions or customer case studies.</div></details>
+        <details class="faq-item"><summary>Who owns the work and how are ideas handled?</summary><div class="faq-answer">Ownership, licensing, confidentiality and permitted use should be agreed in writing before a project starts. Share only the details you are comfortable discussing in an initial inquiry.</div></details>
+        <details class="faq-item"><summary>What happens after I send an inquiry?</summary><div class="faq-answer">We review the brief, clarify the problem and discuss whether the project is a good fit. This demo form currently prepares an inquiry locally; it does not transmit or email your message until a real contact service is connected.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">The next chapter starts here</div>
+        <div class="section-head" style="margin-bottom: 20px">
+          <h2>Have a challenge worth <span class="gradient-text">solving?</span></h2>
+          <p>Whether you're a company with a project, an inventor with an early concept or a creator looking for collaborators, let's start with a conversation.</p>
+        </div>
+        <div class="contact-box" style="margin-top: 24px">
+          <h3>Capabilities at a glance</h3>
+          <div class="contact-line"><b>01</b> Websites &amp; digital products</div>
+          <div class="contact-line"><b>02</b> Prototypes &amp; concept development</div>
+          <div class="contact-line"><b>03</b> Creative technology &amp; learning tools</div>
+          <div class="contact-line"><b>04</b> Collaboration &amp; ambitious experiments</div>
+          <div class="contact-direct">
+            <a class="btn whatsapp-btn magnetic" href="https://wa.me/2348128806622?text=Hello%20Muhammed%27s%20Dream%20World%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Contact Muhammed's Dream World on WhatsApp">WhatsApp us ↗</a>
+            <a class="btn btn-secondary" href="https://wa.me/2348128806622?text=Hello%2C%20I%27m%20interested%20in%20starting%20a%20project%20with%20Muhammed%27s%20Dream%20World." target="_blank" rel="noopener noreferrer">Start a project ↗</a>
+          </div>
+          <p class="contact-number">WhatsApp: +234 812 880 6622</p>
+        </div>
+      </div>
+
+      <div class="contact-box spotlight reveal reveal-delay-1">
+        <form id="contactForm" novalidate>
+          <h3>Send a quick inquiry</h3>
+          <p>Share a little about what you want to create. This preview prepares your inquiry on this device; it does not send it to an inbox yet.</p>
+          <div class="field" id="cNameWrap">
+            <label for="cName">Your name *</label>
+            <input id="cName" placeholder="e.g. Amina Bello" required maxlength="80" />
+            <div class="field-error">Please enter your name.</div>
+          </div>
+          <div class="field" id="cEmailWrap">
+            <label for="cEmail">Email address *</label>
+            <input id="cEmail" type="email" placeholder="you@example.com" required maxlength="120" />
+            <div class="field-error">Please enter a valid email address.</div>
+          </div>
+          <div class="field" id="cMsgWrap">
+            <label for="cMsg">Tell us about your idea or project *</label>
+            <textarea id="cMsg" placeholder="What are you hoping to build or explore together?" required maxlength="800"></textarea>
+            <div class="field-error">Please share a brief message.</div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">Send message ↗</button>
+        </form>
+        <div class="contact-confirm" id="contactConfirm" aria-live="polite">
+          <div class="confirm-icon">✓</div>
+          <h3>Message captured (preview)</h3>
+          <p id="confirmText" style="color:var(--muted);font-size:0.92rem;margin-bottom:20px"></p>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copyInquiry">Copy inquiry</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="downloadInquiry">Download brief</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetContact">Prepare another</button>
+          </div>
+          <p class="contact-note">Your inquiry stays in this page until you copy or download it. No message is sent automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span><strong>Muhammed's Dream World</strong> · Imagine. Invent. Build. Inspire.</span>
+    <div class="footer-links">
+      <a href="#vision">Vision</a>
+      <a href="#work">Playground</a>
+      <a href="#lab">Idea Lab</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <span class="footer-credit">
+      <span>© <span id="year"></span> Muhammed's Dream World. All rights reserved.</span>
+      <small>Built by <a href="https://wa.me/2348128806622?text=Hello%20Muhammed%20Tech" target="_blank" rel="noopener noreferrer">Muhammed Tech</a> · Imagine. Invent. Build.</small>
+    </span>
+  </div>
+</footer>
+
+
+<!-- Secure account access (powered by Supabase Auth) -->
+<div class="account-backdrop" id="accountBackdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-hidden="true">
+  <section class="account-panel">
+    <button class="account-close" id="accountClose" type="button" aria-label="Close account window">✕</button>
+    <div class="eyebrow">MUHAMMED'S DREAM WORLD · MEMBER SPACE</div>
+    <h2 id="accountTitle">Your ideas deserve a home.</h2>
+    <p id="accountIntro">Create an account to keep your member identity across devices.</p>
+    <div id="accountAuthView">
+      <div class="account-tabs" role="tablist" aria-label="Account access">
+        <button type="button" id="signInTab" class="active" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="signUpTab" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <form id="accountForm" novalidate>
+        <div class="account-field" id="accountNameField" hidden>
+          <label for="accountName">Your name</label>
+          <input id="accountName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="How should we address you?">
+        </div>
+        <div class="account-field">
+          <label for="accountEmail">Email address</label>
+          <input id="accountEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+        </div>
+        <div class="account-field" id="accountPasswordField">
+          <label for="accountPassword" id="accountPasswordLabel">Password</label>
+          <input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+        </div>
+        <div class="account-field" id="accountConfirmField" hidden>
+          <label for="accountConfirmPassword">Confirm new password</label>
+          <input id="accountConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter the new password again">
+        </div>
+        <button class="btn btn-primary account-submit" id="accountSubmit" type="submit">Sign in ↗</button>
+      </form>
+      <div class="account-switch">
+        <button class="account-link" type="button" id="forgotPassword">Forgot password?</button>
+        <button class="account-link" type="button" id="accountModeHint">New here? Create an account.</button>
+      </div>
+      <p class="account-message" id="accountMessage" role="status" aria-live="polite"></p>
+    </div>
+    <div id="accountMemberView" hidden>
+      <div class="account-user-card"><strong id="memberName">Welcome</strong><span id="memberEmail"></span></div>
+      <p>You are signed in. Your account is managed securely by Supabase Authentication.</p>
+      <button class="btn btn-secondary account-submit" id="accountSignOut" type="button">Sign out</button>
+      <p class="account-message" id="memberMessage" role="status" aria-live="polite"></p>
+    </div>
+    <p class="account-note">Your password is handled by the authentication provider; this website does not store or log your password.</p>
+  </section>
+</div>
+
+<!-- Capability Modal -->
+<div class="modal-backdrop" id="capModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+    <div class="eyebrow" id="modalTag">Capability</div>
+    <h3 id="modalTitle">Title</h3>
+    <p id="modalOverview"></p>
+    <div class="modal-grid">
+      <div class="modal-box">
+        <h4>Typical Deliverables</h4>
+        <ul id="modalDeliverables"></ul>
+      </div>
+      <div class="modal-box">
+        <h4>Ideal For</h4>
+        <p id="modalIdeal"></p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn-primary" id="modalStartLab">Start this in Idea Lab ↗</button>
+      <button type="button" class="btn btn-secondary" id="modalCancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // Dynamic copyright year
+  $('year').textContent = new Date().getFullYear();
+
+  // =========================================================================
+  // 0. DARK / LIGHT MODE TOGGLE (Moon / Sun) WITH RIPPLE & PERSISTENCE
+  // =========================================================================
+  const THEME_KEY = 'mw-theme';
+  const themeToggle = $('themeToggle');
+  const themeLabel = $('themeLabel');
+
+  function getInitialTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (_) {}
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  let currentTheme = getInitialTheme();
+  function applyTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    themeLabel.textContent = theme === 'light' ? 'Light' : 'Dark';
+    themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  }
+  applyTheme(currentTheme);
+
+  themeToggle.addEventListener('click', (e) => {
+    const next = currentTheme === 'dark' ? 'light' : 'dark';
+    if (!prefersReduced) {
+      const r = themeToggle.getBoundingClientRect();
+      const rip = document.createElement('div');
+      rip.className = 'theme-ripple';
+      rip.style.left = `${r.left + r.width / 2}px`;
+      rip.style.top = `${r.top + r.height / 2}px`;
+      rip.style.background = next === 'light' ? 'rgba(244, 247, 251, 0.5)' : 'rgba(8, 11, 18, 0.5)';
+      document.body.appendChild(rip);
+      setTimeout(() => rip.remove(), 750);
+    }
+    applyTheme(next);
+    showToast(next === 'light' ? '☀️ Light mode activated' : '🌙 Dark mode activated');
+  });
+
+  // Mobile Menu
+  const menuBtn = $('menuBtn');
+  const navLinks = $('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    });
+  });
+
+  // Scroll progress bar, sticky header & active nav link
+  const scrollProgress = $('scrollProgress');
+  const siteHeader = $('siteHeader');
+  const sections = ['vision', 'work', 'lab', 'process', 'contact'].map((id) => $(id));
+  const navAnchors = Array.from(navLinks.querySelectorAll('a'));
+
+  function onScroll() {
+    const top = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress.style.width = docH > 0 ? `${Math.min(100, (top / docH) * 100)}%` : '0%';
+    siteHeader.classList.toggle('scrolled', top > 20);
+
+    let current = '';
+    for (const sec of sections) {
+      if (sec && top >= sec.offsetTop - 160) current = sec.id;
+    }
+    navAnchors.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // IntersectionObserver Scroll Reveal
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in-view'));
+  }
+
+  // Spotlight radial hover tracking
+  document.querySelectorAll('.spotlight').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  // =========================================================================
+  // 1. CANVAS PARTICLE CONSTELLATION BACKGROUND (Theme-aware + Click Ripples)
+  // =========================================================================
+  const canvas = $('constellation');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let ripples = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function initParticles() {
+    particles = [];
+    const count = Math.min(72, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        r: 1.2 + Math.random() * 1.4,
+        alt: i % 5 === 0
+      });
+    }
+  }
+
+  function drawConstellation() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const isLight = currentTheme === 'light';
+    const c1 = isLight ? 'rgba(8,145,178,0.55)' : 'rgba(98,229,242,0.55)';
+    const c2 = isLight ? 'rgba(101,163,13,0.55)' : 'rgba(199,243,107,0.55)';
+    const lineRgb = isLight ? '8,145,178' : '98,229,242';
+
+    // Draw click ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 3.2;
+      rp.alpha -= 0.018;
+      if (rp.alpha <= 0) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${lineRgb},${rp.alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      const mdx = p.x - mouse.x;
+      const mdy = p.y - mouse.y;
+      const mdist = Math.hypot(mdx, mdy);
+      if (mdist < 150 && mdist > 0) {
+        p.x += (mdx / mdist) * 0.55;
+        p.y += (mdy / mdist) * 0.55;
+        // Magnetic tether to cursor
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = `rgba(${lineRgb},${(1 - mdist / 150) * 0.22})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.alt ? c2 : c1;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(${lineRgb},${(1 - dist / 130) * 0.16})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    if (!prefersReduced) requestAnimationFrame(drawConstellation);
+  }
+
+  resizeCanvas();
+  initParticles();
+  drawConstellation();
+  window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+  window.addEventListener('pointermove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    const cg = $('cursorGlow');
+    if (cg && !prefersReduced) {
+      cg.style.opacity = '1';
+      cg.style.left = `${e.clientX}px`;
+      cg.style.top = `${e.clientY}px`;
+    }
+  }, { passive: true });
+  window.addEventListener('pointerleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+    const cg = $('cursorGlow');
+    if (cg) cg.style.opacity = '0';
+  });
+  window.addEventListener('click', (e) => {
+    if (!prefersReduced) ripples.push({ x: e.clientX, y: e.clientY, r: 6, alpha: 0.48 });
+  });
+
+  // =========================================================================
+  // 1B. TYPEWRITER CYCLING PHRASES
+  // =========================================================================
+  const twEl = $('typewriterText');
+  const twPhrases = ['bold ideas', 'curious minds', 'future builders', 'big dreams'];
+  let twIdx = 0, twChar = 0, twDel = false;
+  function runTypewriter() {
+    if (!twEl || prefersReduced) return;
+    const phrase = twPhrases[twIdx];
+    twEl.textContent = phrase.slice(0, twChar);
+    if (!twDel) {
+      twChar++;
+      if (twChar > phrase.length) {
+        twDel = true;
+        setTimeout(runTypewriter, 1600);
+        return;
+      }
+    } else {
+      twChar--;
+      if (twChar < 0) {
+        twDel = false;
+        twIdx = (twIdx + 1) % twPhrases.length;
+        twChar = 0;
+      }
+    }
+    setTimeout(runTypewriter, twDel ? 45 : 85);
+  }
+  runTypewriter();
+
+  // =========================================================================
+  // 1C. 3D TILT PARALLAX ON CARDS
+  // =========================================================================
+  if (!prefersReduced) {
+    document.querySelectorAll('.tilt-card, .pillar, .project').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // =========================================================================
+  // 1D. MAGNETIC BUTTONS & SPARKLE BURSTS
+  // =========================================================================
+  if (!prefersReduced) {
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  function spawnSparkles(x, y, count = 14) {
+    if (prefersReduced) return;
+    const colors = ['#62e5f2', '#c7f36b', '#6b8cff', '#ff6b9d', '#ffffff'];
+    for (let i = 0; i < count; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle-particle';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const dist = 36 + Math.random() * 64;
+      sp.style.left = `${x}px`;
+      sp.style.top = `${y}px`;
+      sp.style.background = colors[i % colors.length];
+      sp.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+      sp.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 750);
+    }
+  }
+
+  document.querySelectorAll('.sparkle-btn').forEach((el) => {
+    el.addEventListener('click', (e) => spawnSparkles(e.clientX, e.clientY, 12));
+  });
+
+  // =========================================================================
+  // 1E. ANIMATED NUMBER COUNTERS
+  // =========================================================================
+  const counters = document.querySelectorAll('.counter');
+  function animateCounter(el) {
+    const target = Number(el.dataset.target || 0);
+    const dur = 1100;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const cObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          animateCounter(en.target);
+          cObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach((c) => cObs.observe(c));
+  } else {
+    counters.forEach((c) => { c.textContent = c.dataset.target; });
+  }
+
+  function initParticles() {
+    particles = [];
+    const count = Math.min(72, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        r: 1.2 + Math.random() * 1.4,
+        color: i % 5 === 0 ? 'rgba(199,243,107,0.55)' : 'rgba(98,229,242,0.55)'
+      });
+    }
+  }
+
+  function drawConstellation() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      const mdx = p.x - mouse.x;
+      const mdy = p.y - mouse.y;
+      const mdist = Math.hypot(mdx, mdy);
+      if (mdist < 140 && mdist > 0) {
+        p.x += (mdx / mdist) * 0.5;
+        p.y += (mdy / mdist) * 0.5;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(98,229,242,${(1 - dist / 130) * 0.16})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    if (!prefersReduced) requestAnimationFrame(drawConstellation);
+  }
+
+  resizeCanvas();
+  initParticles();
+  drawConstellation();
+  window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+  window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  window.addEventListener('pointerleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+  // =========================================================================
+  // 2. INTERACTIVE ORBIT SHOWCASE
+  // =========================================================================
+  const orbitPhases = [
+    { title: '01 / Imagine', desc: 'Spot overlooked problems, ask sharper questions, and picture a better future before worrying about constraints.' },
+    { title: '02 / Invent', desc: 'Explore unusual solutions, combine disciplines, and challenge the standard way things are built.' },
+    { title: '03 / Create', desc: 'Translate concepts into working prototypes, responsive interfaces, and tangible models people can try.' },
+    { title: '04 / Impact', desc: 'Test with real users, refine what works, and ship solutions that genuinely make life easier.' }
+  ];
+  const orbitNodes = document.querySelectorAll('.orbit-node');
+  function setOrbitPhase(idx) {
+    const data = orbitPhases[idx];
+    if (!data) return;
+    $('orbitTitle').textContent = data.title;
+    $('orbitDesc').textContent = data.desc;
+    orbitNodes.forEach((n, i) => n.classList.toggle('active', i === idx));
+  }
+  orbitNodes.forEach((node) => {
+    const idx = Number(node.dataset.phase);
+    node.addEventListener('click', () => setOrbitPhase(idx));
+    node.addEventListener('mouseenter', () => setOrbitPhase(idx));
+  });
+
+  // =========================================================================
+  // 3. FILTERABLE PLAYGROUND & CAPABILITY MODAL
+  // =========================================================================
+  const capabilities = {
+    digital: {
+      tag: 'Digital experiences',
+      title: 'Websites with a point of view',
+      overview: 'Flagship websites, landing pages, and interactive brand worlds crafted to communicate clearly, load fast, and turn curious visitors into engaged collaborators.',
+      deliverables: ['Responsive UI/UX design', 'Interactive animations & micro-interactions', 'Accessible HTML/CSS/JS build', 'SEO & performance foundations'],
+      ideal: 'Founders, creators, studios, and ambitious brands ready to stand out online.',
+      formatValue: 'A website or digital experience'
+    },
+    software: {
+      tag: 'Useful software',
+      title: 'Tools that make work simpler',
+      overview: 'Focused web apps, internal dashboards, and workflow utilities engineered around real human habits—eliminating friction without bloat.',
+      deliverables: ['Product flow & wireframes', 'Interactive frontend prototype', 'Clean state & data architecture', 'Usability testing notes'],
+      ideal: 'Teams, solo founders, and operators looking to replace messy spreadsheets or manual steps.',
+      formatValue: 'An app or software tool'
+    },
+    learning: {
+      tag: 'Learning & human potential',
+      title: 'Technology that helps people grow',
+      overview: 'Adaptive study companions, interactive explainers, and engaging educational tools designed to meet learners at their own pace.',
+      deliverables: ['Learning journey mapping', 'Interactive lesson prototypes', 'Progress & feedback systems', 'Accessibility-first interfaces'],
+      ideal: 'Educators, ed-tech builders, and communities focused on unlocking talent.',
+      formatValue: 'A learning or education solution'
+    },
+    prototypes: {
+      tag: 'Ideas & prototypes',
+      title: 'From sketch to first working model',
+      overview: 'Rapid 0-to-1 exploration for bold, early-stage concepts. We define the core assumption, strip away noise, and build the smallest proof of concept worth testing.',
+      deliverables: ['Concept & assumption brief', 'Clickable or functional PoC', 'Technical feasibility notes', 'Next-step validation plan'],
+      ideal: 'Inventors, dreamers, and early-stage teams validating a brand-new idea.',
+      formatValue: 'A physical invention or device'
+    }
+  };
+
+  document.querySelectorAll('.pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      const f = pill.dataset.filter;
+      document.querySelectorAll('.project').forEach((card) => {
+        card.classList.toggle('hidden', f !== 'all' && card.dataset.category !== f);
+      });
+    });
+  });
+
+  const capModal = $('capModal');
+  let activeCapFormat = "I'm still exploring";
+
+  function openModal(id) {
+    const c = capabilities[id];
+    if (!c) return;
+    $('modalTag').textContent = c.tag;
+    $('modalTitle').textContent = c.title;
+    $('modalOverview').textContent = c.overview;
+    $('modalDeliverables').innerHTML = c.deliverables.map((d) => `<li>${d}</li>`).join('');
+    $('modalIdeal').textContent = c.ideal;
+    activeCapFormat = c.formatValue;
+    capModal.classList.add('open');
+  }
+  function closeModal() { capModal.classList.remove('open'); }
+
+  document.querySelectorAll('.project').forEach((card) => {
+    card.addEventListener('click', () => openModal(card.dataset.id));
+  });
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalCancel').addEventListener('click', closeModal);
+  capModal.addEventListener('click', (e) => { if (e.target === capModal) closeModal(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && capModal.classList.contains('open')) closeModal(); });
+
+  $('modalStartLab').addEventListener('click', () => {
+    closeModal();
+    $('format').value = activeCapFormat;
+    $('lab').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => $('ideaName').focus(), 450);
+    showToast('Pre-selected in Idea Lab.');
+  });
+
+  // =========================================================================
+  // 4. SUPERCHARGED INTERACTIVE IDEA LAB
+  // =========================================================================
+  const presets = {
+    study: {
+      name: 'AI Study Companion',
+      problem: 'Students spend hours reading dense notes passively without knowing which concepts they actually understand before exams.',
+      format: 'A learning or education solution',
+      audience: 'University and secondary school students',
+      ambition: 'MVP'
+    },
+    creator: {
+      name: 'Local Creator Hub',
+      problem: 'Independent designers, writers, and makers struggle to find trustworthy local collaborators and showcase early prototypes in one place.',
+      format: 'A website or digital experience',
+      audience: 'Independent creators and small studios',
+      ambition: 'Weekend Prototype'
+    },
+    utility: {
+      name: 'Smart Utility App',
+      problem: 'Small business owners waste time tracking recurring expenses, invoices, and power/internet costs across scattered chats and spreadsheets.',
+      format: 'An app or software tool',
+      audience: 'Solo founders and small business owners',
+      ambition: 'MVP'
+    }
+  };
+
+  document.querySelectorAll('.preset-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const p = presets[chip.dataset.preset];
+      if (!p) return;
+      $('ideaName').value = p.name;
+      $('problem').value = p.problem;
+      $('format').value = p.format;
+      $('audience').value = p.audience;
+      $('ambition').value = p.ambition;
+      ['fName', 'fProblem'].forEach((id) => $(id).classList.remove('invalid'));
+      showToast(`Loaded "${p.name}" preset.`);
+    });
+  });
+
+  const STORAGE_KEY = 'mw_saved_ideas_v1';
+  let currentBriefObj = null;
+  let currentBriefText = '';
+
+  function getSavedIdeas() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function setSavedIdeas(list) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  function renderSavedIdeas() {
+    const list = getSavedIdeas();
+    $('savedCount').textContent = `${list.length} saved`;
+    const container = $('savedList');
+    if (list.length === 0) {
+      container.innerHTML = '<p class="saved-empty">Blueprints you save locally will appear here.</p>';
+      return;
+    }
+    container.innerHTML = '';
+    list.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'saved-item';
+      row.innerHTML = `
+        <div class="saved-item-main" title="Click to reload">
+          <strong></strong>
+          <span></span>
+        </div>
+        <button type="button" class="saved-del" aria-label="Delete saved idea">✕</button>
+      `;
+      row.querySelector('strong').textContent = item.name;
+      row.querySelector('span').textContent = `${item.ambition} · ${item.date}`;
+      row.querySelector('.saved-item-main').addEventListener('click', () => {
+        $('ideaName').value = item.name;
+        $('problem').value = item.problem;
+        $('format').value = item.format;
+        $('audience').value = item.audience || '';
+        $('ambition').value = item.ambition;
+        buildBlueprint(item);
+        $('ideaOutput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      row.querySelector('.saved-del').addEventListener('click', () => {
+        const updated = getSavedIdeas();
+        updated.splice(idx, 1);
+        setSavedIdeas(updated);
+        renderSavedIdeas();
+        showToast('Saved idea removed.');
+      });
+      container.appendChild(row);
+    });
+  }
+
+  function getStackAdvice(format) {
+    const map = {
+      "I'm still exploring": 'Sketch on paper + interactive clickable wireframe before picking code or hardware.',
+      'A website or digital experience': 'Semantic HTML/CSS/JS or React/Next.js with responsive design and fast static hosting.',
+      'An app or software tool': 'Lightweight frontend (React/Vue or vanilla JS) + simple REST/serverless backend or localStorage MVP.',
+      'A physical invention or device': '3D CAD mockup or cardboard mock, plus microcontroller (ESP32/Arduino) if electronics are needed.',
+      'A learning or education solution': 'Interactive web modules, bite-sized visual explainers, and quick recall quizzes.',
+      'Something else': 'Start with the smallest testable artifact—a demo video, landing page, or concierge workflow.'
+    };
+    return map[format] || map["I'm still exploring"];
+  }
+
+  function getRoadmap(ambition, format) {
+    if (ambition === 'Weekend Prototype') {
+      return [
+        'Day 1: Write a 1-page problem brief and sketch the single core screen or mechanism.',
+        `Day 2: Build a barebones clickable prototype of your ${format.toLowerCase()}.`,
+        'Day 3: Share it with 3 real potential users and note the #1 point of confusion.'
+      ];
+    }
+    if (ambition === 'MVP') {
+      return [
+        'Days 1–2: Interview 3–5 target users and lock down the 2 must-have features.',
+        'Days 3–5: Build the working core flow with clean UI and real error handling.',
+        'Days 6–7: Launch to a small pilot group and collect structured feedback for v2.'
+      ];
+    }
+    return [
+      'Days 1–2: Map the full vision, competitive landscape, and your unique wedge.',
+      'Days 3–4: Break the vision into Phase 1 (MVP) vs. Phase 2–3 milestones.',
+      'Days 5–7: Build a compelling interactive demo or landing page to validate demand.'
+    ];
+  }
+
+  function buildBlueprint(data) {
+    const audience = data.audience ? data.audience : 'Early adopters experiencing this problem directly';
+    const stack = getStackAdvice(data.format);
+    const roadmap = getRoadmap(data.ambition, data.format);
+    const assumption = `That "${audience}" care strongly enough about solving this problem to try a new ${data.format.toLowerCase()} instead of their current workaround.`;
+
+    $('bpTitle').textContent = data.name;
+    $('bpBadge').textContent = data.ambition;
+    $('bpSummary').textContent = `A ${data.ambition.toLowerCase()} focused on ${data.format.toLowerCase()} — solving: ${data.problem}`;
+    $('bpAudience').textContent = audience;
+    $('bpStack').textContent = stack;
+    $('bpRoadmap').innerHTML = roadmap.map((s) => `<li>${s}</li>`).join('');
+    $('bpAssumption').textContent = assumption;
+
+    currentBriefObj = { ...data, audience, date: new Date().toLocaleDateString() };
+    currentBriefText = [
+      `${data.name.toUpperCase()} — IDEA BLUEPRINT (${data.ambition})`,
+      '='.repeat(48),
+      `Format: ${data.format}`,
+      `Target Audience: ${audience}`,
+      '',
+      `PROBLEM STATEMENT:\n${data.problem}`,
+      '',
+      `SUGGESTED STACK / APPROACH:\n${stack}`,
+      '',
+      '3-STEP FIRST-WEEK ROADMAP:',
+      ...roadmap.map((r, i) => `${i + 1}. ${r}`),
+      '',
+      `BIGGEST ASSUMPTION TO VALIDATE FIRST:\n${assumption}`,
+      '',
+      "Generated with Muhammed's Dream World — Idea Lab."
+    ].join('\n');
+
+    $('ideaOutput').classList.add('show');
+  }
+
+  $('ideaForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('ideaName').value.trim();
+    const problem = $('problem').value.trim();
+    let valid = true;
+
+    $('fName').classList.toggle('invalid', !name);
+    if (!name) valid = false;
+    $('fProblem').classList.toggle('invalid', !problem);
+    if (!problem) valid = false;
+
+    if (!valid) return;
+
+    buildBlueprint({
+      name,
+      problem,
+      format: $('format').value,
+      audience: $('audience').value.trim(),
+      ambition: $('ambition').value
+    });
+    const rect = $('ideaOutput').getBoundingClientRect();
+    spawnSparkles(rect.left + rect.width / 2, Math.max(80, rect.top + 40), 18);
+    $('ideaOutput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Copy helper with fallback
+  $('copyBrief').addEventListener('click', async () => {
+    if (!currentBriefText) return;
+    try {
+      await navigator.clipboard.writeText(currentBriefText);
+      showToast('Blueprint copied to clipboard.');
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = currentBriefText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Blueprint copied to clipboard.');
+      } catch (err) {
+        showToast('Select and copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Download .txt
+  $('downloadBrief').addEventListener('click', () => {
+    if (!currentBriefText || !currentBriefObj) return;
+    const slug = currentBriefObj.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'idea-blueprint';
+    const blob = new Blob([currentBriefText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${slug}-blueprint.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Blueprint downloaded as .txt');
+  });
+
+  // Save locally
+  $('saveBrief').addEventListener('click', () => {
+    if (!currentBriefObj) return;
+    const list = getSavedIdeas();
+    list.unshift(currentBriefObj);
+    setSavedIdeas(list.slice(0, 12));
+    renderSavedIdeas();
+    showToast('Saved locally in your browser.');
+  });
+
+  renderSavedIdeas();
+
+  // =========================================================================
+  // 5. INTERACTIVE PROCESS TABS
+  // =========================================================================
+  const processData = [
+    {
+      eyebrow: 'Stage 01 // Discovery',
+      title: 'Listen & understand',
+      desc: 'Before writing a line of code or sketching a screen, we map the real problem, interview the people who feel it, and define what a genuine win looks like.',
+      deliverables: ['Problem Brief', 'Audience Notes', 'Success Metrics']
+    },
+    {
+      eyebrow: 'Stage 02 // Direction',
+      title: 'Explore & design',
+      desc: 'We sketch multiple directions, challenge our favorite assumptions, and craft clear user flows and visual concepts before committing to a build.',
+      deliverables: ['Wireframes', 'Visual Direction', 'Prototype Plan']
+    },
+    {
+      eyebrow: 'Stage 03 // Execution',
+      title: 'Build & test',
+      desc: 'We create a real, working first version—putting it in front of users quickly so feedback shapes the product instead of guesswork.',
+      deliverables: ['Working Prototype / MVP', 'Responsive Build', 'User Feedback Notes']
+    },
+    {
+      eyebrow: 'Stage 04 // Launch',
+      title: 'Improve & deliver',
+      desc: 'We polish the details that matter, fix rough edges, optimize performance, and prepare your solution for launch and future growth.',
+      deliverables: ['Production Polish', 'Documentation', 'Next-Phase Roadmap']
+    }
+  ];
+
+  const procCards = document.querySelectorAll('.process-card');
+  procCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const idx = Number(card.dataset.step);
+      const d = processData[idx];
+      if (!d) return;
+      procCards.forEach((c, i) => {
+        c.classList.toggle('active', i === idx);
+        c.setAttribute('aria-selected', String(i === idx));
+      });
+      $('pdEyebrow').textContent = d.eyebrow;
+      $('pdTitle').textContent = d.title;
+      $('pdDesc').textContent = d.desc;
+      $('pdDeliverables').innerHTML = d.deliverables.map((item) => `<span class="deliv-tag">${item}</span>`).join('');
+    });
+  });
+
+  // =========================================================================
+  // 6. VALIDATED CONTACT FORM (LOCAL PREVIEW)
+  // =========================================================================
+  const contactForm = $('contactForm');
+  const contactConfirm = $('contactConfirm');
+  let preparedInquiry = '';
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('cName').value.trim();
+    const email = $('cEmail').value.trim();
+    const msg = $('cMsg').value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    $('cNameWrap').classList.toggle('invalid', !name);
+    $('cEmailWrap').classList.toggle('invalid', !emailOk);
+    $('cMsgWrap').classList.toggle('invalid', !msg);
+
+    if (!name || !emailOk || !msg) return;
+
+    preparedInquiry = `MUHAMMED'S DREAM WORLD — PROJECT INQUIRY\n\nName: ${name}\nEmail: ${email}\n\nProject / idea:\n${msg}\n\nPrepared locally from the Muhammed's Dream World website. This brief has not been sent.`;
+    $('confirmText').textContent = `Thanks, ${name}. Your inquiry is ready. Copy it or download it, then send it through your preferred email or messaging channel. This page has not transmitted it.`;
+    contactForm.style.display = 'none';
+    contactConfirm.classList.add('show');
+    const cr = contactConfirm.getBoundingClientRect();
+    spawnSparkles(cr.left + cr.width / 2, cr.top + cr.height / 2, 18);
+    showToast('Inquiry captured (local preview).');
+  });
+
+  $('copyInquiry').addEventListener('click', async () => {
+    if (!preparedInquiry) return;
+    try {
+      await navigator.clipboard.writeText(preparedInquiry);
+      showToast('Inquiry copied.');
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = preparedInquiry; document.body.appendChild(area); area.select();
+      const copied = document.execCommand('copy'); area.remove();
+      showToast(copied ? 'Inquiry copied.' : 'Copy unavailable — download the brief instead.');
+    }
+  });
+  $('downloadInquiry').addEventListener('click', () => {
+    if (!preparedInquiry) return;
+    const blob = new Blob([preparedInquiry], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = 'muhammeds-dream-world-project-inquiry.txt';
+    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+    showToast('Project brief downloaded.');
+  });
+  $('resetContact').addEventListener('click', () => {
+    preparedInquiry = '';
+    contactForm.reset();
+    contactConfirm.classList.remove('show');
+    contactForm.style.display = 'block';
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  'use strict';
+  // Add your Supabase Project URL and publishable/anon key here after creating a project.
+  // These are public client values. NEVER put a service_role/secret key in this file.
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
+
+  const byId = (id) => document.getElementById(id);
+  const backdrop = byId('accountBackdrop');
+  const openButton = byId('accountOpen');
+  const closeButton = byId('accountClose');
+  const authView = byId('accountAuthView');
+  const memberView = byId('accountMemberView');
+  const form = byId('accountForm');
+  const message = byId('accountMessage');
+  const signInTab = byId('signInTab');
+  const signUpTab = byId('signUpTab');
+  const nameField = byId('accountNameField');
+  const passwordField = byId('accountPasswordField');
+  const passwordInput = byId('accountPassword');
+  const confirmField = byId('accountConfirmField');
+  const confirmInput = byId('accountConfirmPassword');
+  const submit = byId('accountSubmit');
+  let mode = 'signin';
+  let supabase = null;
+  let currentUser = null;
+
+  function showMessage(text, kind) {
+    message.textContent = text || '';
+    message.className = 'account-message' + (kind ? ' ' + kind : '');
+  }
+  function setMode(next) {
+    mode = next;
+    const recovery = mode === 'recovery';
+    const signup = mode === 'signup';
+    const updating = mode === 'update';
+    signInTab.classList.toggle('active', !signup && !recovery);
+    signUpTab.classList.toggle('active', signup);
+    signInTab.setAttribute('aria-selected', String(!signup && !recovery));
+    signUpTab.setAttribute('aria-selected', String(signup));
+    nameField.hidden = !signup;
+    passwordField.hidden = recovery;
+    confirmField.hidden = !updating;
+    passwordInput.required = !recovery;
+    passwordInput.autocomplete = (signup || updating) ? 'new-password' : 'current-password';
+    byId('accountPasswordLabel').textContent = updating ? 'New password' : 'Password';
+    submit.textContent = recovery ? 'Send reset link ↗' : updating ? 'Save new password ↗' : signup ? 'Create my account ↗' : 'Sign in ↗';
+    byId('forgotPassword').hidden = signup || recovery || updating;
+    byId('accountModeHint').hidden = recovery || updating;
+    byId('accountModeHint').textContent = signup ? 'Already a member? Sign in.' : 'New here? Create an account.';
+    byId('accountTitle').textContent = recovery ? 'Reset your password.' : updating ? 'Choose a new password.' : signup ? 'Create your member account.' : 'Welcome back.';
+    byId('accountIntro').textContent = recovery ? 'We will email you a secure password-reset link.' : updating ? 'Choose a strong password you have not used here before.' : signup ? 'Join the people turning bold ideas into real things.' : 'Sign in to your Muhammed’s Dream World account.';
+    showMessage('');
+  }
+  function openModal() {
+    backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    if (currentUser) renderUser(currentUser);
+    else { authView.hidden = false; memberView.hidden = true; byId('accountEmail').focus(); }
+  }
+  function closeModal() {
+    backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  function renderUser(user) {
+    currentUser = user || null;
+    if (!user) {
+      openButton.textContent = 'Sign in';
+      authView.hidden = false; memberView.hidden = true;
+      return;
+    }
+    const fullName = user.user_metadata && user.user_metadata.full_name;
+    openButton.textContent = 'My account';
+    byId('memberName').textContent = fullName ? 'Welcome, ' + fullName : 'Welcome to Dream World';
+    byId('memberEmail').textContent = user.email || '';
+    authView.hidden = true; memberView.hidden = false;
+  }
+  function readableError(error) {
+    const msg = (error && error.message) || 'Something went wrong. Please try again.';
+    if (/invalid login credentials/i.test(msg)) return 'Email or password is incorrect.';
+    if (/user already registered/i.test(msg)) return 'An account already exists for this email. Try signing in.';
+    if (/password should be at least/i.test(msg)) return 'Use a password with at least 8 characters.';
+    return msg;
+  }
+
+  openButton.addEventListener('click', openModal);
+  closeButton.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && backdrop.classList.contains('open')) closeModal(); });
+  signInTab.addEventListener('click', () => setMode('signin'));
+  signUpTab.addEventListener('click', () => setMode('signup'));
+  byId('forgotPassword').addEventListener('click', () => setMode('recovery'));
+  byId('accountModeHint').addEventListener('click', () => setMode(mode === 'signup' ? 'signin' : 'signup'));
+  byId('accountSignOut').addEventListener('click', async () => {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signOut();
+    if (error) { byId('memberMessage').textContent = readableError(error); return; }
+    renderUser(null); closeModal(); showMessage('You have signed out.');
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!supabase) {
+      showMessage('Account setup is not connected yet. Add your Supabase Project URL and publishable/anon key in this file, then publish the site.', 'error');
+      return;
+    }
+    const email = byId('accountEmail').value.trim();
+    const password = passwordInput.value;
+    const name = byId('accountName').value.trim();
+    if (!email) { showMessage('Enter your email address.', 'error'); return; }
+    if (mode !== 'recovery' && password.length < 8) { showMessage('Use a password with at least 8 characters.', 'error'); return; }
+    if (mode === 'update' && password !== confirmInput.value) { showMessage('The two passwords do not match.', 'error'); return; }
+    submit.disabled = true; submit.textContent = 'Please wait…'; showMessage('');
+    try {
+      let result;
+      if (mode === 'update') {
+        result = await supabase.auth.updateUser({ password });
+        if (!result.error) { passwordInput.value = ''; confirmInput.value = ''; setMode('signin'); showMessage('Your password has been updated. You can now sign in.', 'success'); }
+      } else if (mode === 'signup') {
+        result = await supabase.auth.signUp({
+          email, password,
+          options: { data: { full_name: name }, emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (!result.error) {
+          showMessage(result.data.session ? 'Account created. You are now signed in.' : 'Account created. Check your email to confirm your address before signing in.', 'success');
+          if (result.data.user && result.data.session) renderUser(result.data.user);
+          else { setMode('signin'); byId('accountEmail').value = email; showMessage('Check your inbox for the confirmation link, then sign in.', 'success'); }
+        }
+      } else if (mode === 'recovery') {
+        result = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+        if (!result.error) showMessage('If an account exists for that email, a password-reset link is on its way.', 'success');
+      } else {
+        result = await supabase.auth.signInWithPassword({ email, password });
+        if (!result.error && result.data.user) { renderUser(result.data.user); showMessage('Signed in successfully.', 'success'); }
+      }
+      if (result && result.error) showMessage(readableError(result.error), 'error');
+    } catch (error) { showMessage(readableError(error), 'error'); }
+    finally { submit.disabled = false; submit.textContent = mode === 'recovery' ? 'Send reset link ↗' : mode === 'update' ? 'Save new password ↗' : mode === 'signup' ? 'Create my account ↗' : 'Sign in ↗'; }
+  });
+
+  if (!window.supabase || !window.supabase.createClient) {
+    openButton.title = 'Account service library did not load';
+    return;
+  }
+  if (SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_')) {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    supabase.auth.getSession().then(({ data }) => renderUser(data.session && data.session.user));
+    supabase.auth.onAuthStateChange((_event, session) => renderUser(session && session.user));
+    if (window.location.hash.includes('type=recovery') || window.location.hash.includes('access_token')) {
+      openModal(); setMode('update'); showMessage('Password reset link verified. Choose your new password below.', 'success');
+    }
+  } else {
+    openButton.title = 'Connect Supabase to activate accounts';
+  }
+})();
+</script>
+
+</body>
+</html>
